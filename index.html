@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ejercicio2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            background-image: url(https://img.freepik.com/foto-gratis/fondo-espacial-noche-estrellada-realista-cosmos-estrellas-brillantes-via-lactea-polvo-estrellas-galaxia-color_1258-154865.jpg?semt=ais_hybrid&w=740&q=80);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .escenario {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 140px;
+        }
+        .personaje {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        .palpatine img {
+            width: 160px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            filter: grayscale(20%) brightness(0.9);
+            opacity: 0;
+            animation: palpatineAparece 1s ease 0.3s forwards;
+        }
+        @keyframes palpatineAparece {
+            to { opacity: 1; }
+        }
+        .relampago {
+            position: absolute;
+            bottom: 50px;
+            right: -35px;
+            width: 140px;
+            height: 18px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 20;
+            animation: relampagoParpadeo 0.15s ease 2.4s 10 alternate;
+        }
+        @keyframes relampagoParpadeo {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+        .luz-palpatine {
+            width: 160px;
+            height: 18px;
+            border-radius: 50%;
+            margin-top: 8px;
+            background: radial-gradient(ellipse, rgba(120,120,120,0.2) 0%, transparent 70%);
+        }
+        .caja-personaje {
+            position: relative;
+            width: 160px;
+            height: 300px;
+        }
+        .foto-anakin,
+        .foto-vader {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 160px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .foto-anakin {
+            opacity: 1;
+            animation: anakinDesaparece 0.7s ease 4s forwards;
+        }
+        @keyframes anakinDesaparece {
+            to { opacity: 0; }
+        }
+        .foto-vader {
+            opacity: 0;
+            animation: vaderAparece 1s ease 4.4s forwards;
+        }
+        @keyframes vaderAparece {
+            from { opacity: 0; transform: scale(0.96); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        .flash-rojo {
+            position: fixed;
+            inset: 0;
+            background: rgba(160, 0, 0, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 200;
+            animation: flashRojo 0.7s ease 4.1s forwards;
+        }
+        @keyframes flashRojo {
+            0%   { opacity: 0; }
+            35%  { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        .sable {
+            position: absolute;
+            bottom: 28px;
+            right: -46px;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            transform: rotate(-20deg);
+            transform-origin: bottom center;
+            z-index: 10;
+        }
+        .mango {
+            width: 12px;
+            height: 34px;
+            background: linear-gradient(180deg, #bbb 0%, #555 50%, #bbb 100%);
+            border-radius: 3px;
+            z-index: 2;
+        }
+        .hoja {
+            width: 7px;
+            border-radius: 4px 4px 0 0;
+            height: 0;
+            animation:
+                hojaEnciendeAzul  0.35s ease   0.9s  forwards,
+                brilloAzul        2.8s ease    1.3s  both,
+                hojaApaga         0.2s ease    3.8s  forwards,
+                hojaEnciendeRojo  0.45s ease   4.65s forwards,
+                brilloRojo        600s linear  5.1s  both;
+        }
+        @keyframes hojaEnciendeAzul {
+            to { height: 150px; }
+        }
+        @keyframes brilloAzul {
+            0%, 100% {
+                background: #4fc3f7;
+                box-shadow:
+                    0 0 5px 3px #4fc3f7,
+                    0 0 18px 7px rgba(79,195,247,0.55),
+                    0 0 36px 14px rgba(79,195,247,0.25);
+            }
+        }
+        @keyframes hojaApaga {
+            to { height: 0; }
+        }
+        @keyframes hojaEnciendeRojo {
+            from { height: 0; }
+            to   { height: 158px; }
+        }
+        @keyframes brilloRojo {
+            0%, 100% {
+                background: #ff1744;
+                box-shadow:
+                    0 0 5px 3px #ff1744,
+                    0 0 20px 9px rgba(255,23,68,0.6),
+                    0 0 45px 18px rgba(255,23,68,0.28);
+            }
+        }
+        .luz-suelo {
+            width: 180px;
+            height: 20px;
+            border-radius: 50%;
+            margin-top: 8px;
+            background: radial-gradient(ellipse, rgba(79,195,247,0.3) 0%, transparent 70%);
+            animation: luzSueloRojo 0.4s ease 4.65s forwards;
+        }
+        @keyframes luzSueloRojo {
+            to {
+                background: radial-gradient(ellipse, rgba(255,23,68,0.38) 0%, transparent 70%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flash-rojo"></div>
+    <div class="escenario">
+        <div class="personaje palpatine">
+            <img src="https://swgoh.wiki/images/thumb/4/4f/Unit-Character-Darth_Sidious.png/340px-Unit-Character-Darth_Sidious.png" alt="palpatine">
+                <polyline points="0,9 20,2 36,15 58,1 74,12 96,3 114,11 140,9"
+                    fill="none" stroke="#c77dff" stroke-width="2.5"
+                    style="filter:drop-shadow(0 0 5px #7c4dff)"/>
+                <polyline points="0,9 20,2 36,15 58,1 74,12 96,3 114,11 140,9"
+                    fill="none" stroke="#fff" stroke-width="0.8"/>
+            </svg>
+            <div class="luz-palpatine"></div>
+        </div>
+        <div class="personaje">
+            <div class="caja-personaje">
+                <img class="foto-anakin"
+                    src="https://ciudadmangacr.com/cdn/shop/files/anakin-skywalker-clone-wars__gallery_913285_silo_lg.jpg?v=1712340330"
+                    alt="Anakin">
+                <img class="foto-vader"
+                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3IaePeTYB7jjpnmFDMplYDxzBFXdfLfsrjg&s"
+                    alt="Vader">
+                <div class="sable">
+                    <div class="hoja"></div>
+                    <div class="mango"></div>
+                </div>
+            </div>
+            <div class="luz-suelo"></div>
+        </div>
+    </div>
+</body>
+</html>
